@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ClickCam — Premium camera gear store with AI-powered recommendations." />
+  <title>ClickCam — AI-Powered Camera Gear Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============== NAVBAR ============== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" data-page="home">
+        <span class="logo-icon"><i class="fas fa-camera-retro"></i></span>
+        <span class="logo-text">Click<span class="accent">Cam</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#" class="nav-link active" data-page="home">Home</a>
+        <a href="#" class="nav-link" data-page="products">Products</a>
+        <a href="#" class="nav-link" data-page="recommender">AI Matchmaker</a>
+        <a href="#" class="nav-link" data-page="wishlist">Wishlist</a>
+        <a href="#" class="nav-link" data-page="cart">Cart</a>
+        <a href="#" class="nav-link" data-page="auth">Account</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="globalSearch" placeholder="Search cameras..." />
+          <span class="search-icon"><i class="fas fa-search"></i></span>
+        </div>
+
+        <button class="icon-btn wishlist-btn" data-page="wishlist" title="Wishlist">
+          <i class="fas fa-heart"></i> <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn cart-btn" data-page="cart" title="Cart">
+          <i class="fas fa-shopping-cart"></i> <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle Theme">
+          <i class="fas fa-moon theme-icon"></i>
+        </button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" title="Menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============== MAIN CONTENT ============== -->
+  <main id="mainContent">
+
+    <!-- =========== HOME PAGE =========== -->
+    <section class="page" id="page-home">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="hero-tag"><i class="fas fa-sparkles"></i> AI-Powered Shopping</span>
+          <h1 class="hero-title">Capture Life<br /><span class="gradient-text">Through the Perfect Lens</span></h1>
+          <p class="hero-subtitle">
+            Discover premium cameras matched to your style by our intelligent AI engine.
+            From vlogging to cinema — we've got your shot covered.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-page="products"><i class="fas fa-shopping-bag"></i> Shop Collection</button>
+            <button class="btn btn-outline" data-page="recommender"><i class="fas fa-robot"></i> Try AI Matchmaker</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>500+</strong><span>Products</span></div>
+            <div class="stat"><strong>50k+</strong><span>Customers</span></div>
+            <div class="stat"><strong>4.9★</strong><span>Rating</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="floating-card card-1">
+            <i class="fas fa-camera"></i>
+            <span>DSLR Pro</span>
+          </div>
+          <div class="floating-card card-2">
+            <i class="fas fa-video"></i>
+            <span>Cinema 4K</span>
+          </div>
+          <div class="floating-card card-3">
+            <i class="fas fa-person-running"></i>
+            <span>Action Cam</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-header">
+          <h2><i class="fas fa-fire"></i> Featured Products</h2>
+          <a href="#" class="link" data-page="products">View all <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="products-grid" id="featuredGrid"></div>
+      </section>
+
+      <section class="section features-section">
+        <h2 class="text-center"><i class="fas fa-star"></i> Why Choose ClickCam?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-robot"></i></div>
+            <h3>AI Recommendations</h3>
+            <p>Our smart engine finds the perfect camera based on your unique needs.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
+            <h3>Free Shipping</h3>
+            <p>Free India-wide delivery on all orders over ₹15,000.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3>2-Year Warranty</h3>
+            <p>All products come with extended manufacturer warranty.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+            <h3>Secure Checkout</h3>
+            <p>256-bit SSL encryption protects every transaction.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========== PRODUCTS PAGE =========== -->
+    <section class="page hidden" id="page-products">
+      <div class="page-header">
+        <h1>Our Collection</h1>
+        <p>Browse our curated selection of professional camera gear</p>
+      </div>
+
+      <div class="products-layout">
+        <aside class="filters-panel">
+          <h3><i class="fas fa-filter"></i> Filters</h3>
+
+          <div class="filter-group">
+            <label>Camera Type</label>
+            <div class="chip-group" id="typeFilter"></div>
+          </div>
+
+          <div class="filter-group">
+            <label>Brand</label>
+            <div class="chip-group" id="brandFilter"></div>
+          </div>
+
+          <div class="filter-group">
+            <label>Max Price: <span id="priceLabel">₹3,50,000</span></label>
+            <input type="range" id="priceSlider" min="10000" max="350000" step="5000" value="350000" />
+          </div>
+
+          <div class="filter-group">
+            <label>Sort By</label>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="name">Name (A-Z)</option>
+            </select>
+          </div>
+
+          <button class="btn btn-outline btn-block" id="resetFilters"><i class="fas fa-rotate-left"></i> Reset Filters</button>
+        </aside>
+
+        <div class="products-main">
+          <div class="products-toolbar">
+            <span id="productCount">0 products</span>
+          </div>
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========== PRODUCT DETAIL PAGE =========== -->
+    <section class="page hidden" id="page-detail">
+      <div class="detail-container" id="productDetail"></div>
+    </section>
+
+    <!-- =========== AI RECOMMENDER PAGE =========== -->
+    <section class="page hidden" id="page-recommender">
+      <div class="page-header">
+        <h1><i class="fas fa-robot"></i> AI Camera Matchmaker</h1>
+        <p>Answer a few questions and our AI will find your perfect camera</p>
+      </div>
+
+      <div class="recommender-layout">
+        <form class="recommender-form" id="recommenderForm">
+          <div class="form-group">
+            <label>What's your primary use?</label>
+            <div class="option-grid" data-field="intent">
+              <button type="button" class="option-btn" data-value="vlogging"><i class="fas fa-video"></i> Vlogging</button>
+              <button type="button" class="option-btn" data-value="cinema"><i class="fas fa-film"></i> Cinema</button>
+              <button type="button" class="option-btn" data-value="sports"><i class="fas fa-person-running"></i> Sports/Action</button>
+              <button type="button" class="option-btn" data-value="travel"><i class="fas fa-plane"></i> Travel</button>
+              <button type="button" class="option-btn" data-value="portrait"><i class="fas fa-user"></i> Portrait</button>
+              <button type="button" class="option-btn" data-value="wildlife"><i class="fas fa-paw"></i> Wildlife</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Your Budget</label>
+            <input type="range" id="budgetSlider" min="20000" max="350000" step="10000" value="100000" />
+            <div class="budget-display">Up to <span id="budgetLabel">₹1,00,000</span></div>
+          </div>
+
+          <div class="form-group">
+            <label>Priority Feature</label>
+            <div class="option-grid" data-field="priority">
+              <button type="button" class="option-btn" data-value="image-quality"><i class="fas fa-image"></i> Image Quality</button>
+              <button type="button" class="option-btn" data-value="portability"><i class="fas fa-feather"></i> Portability</button>
+              <button type="button" class="option-btn" data-value="low-light"><i class="fas fa-moon"></i> Low Light</button>
+              <button type="button" class="option-btn" data-value="video"><i class="fas fa-video"></i> Video Capabilities</button>
+              <button type="button" class="option-btn" data-value="autofocus"><i class="fas fa-crosshairs"></i> Fast Autofocus</button>
+              <button type="button" class="option-btn" data-value="durability"><i class="fas fa-shield"></i> Durability</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-wand-magic-sparkles"></i> Find My Camera</button>
+        </form>
+
+        <div class="recommender-results" id="recommenderResults">
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-robot"></i></div>
+            <h3>Ready to find your match?</h3>
+            <p>Fill out the form and let our AI do the magic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========== CART PAGE =========== -->
+    <section class="page hidden" id="page-cart">
+      <div class="page-header">
+        <h1><i class="fas fa-shopping-cart"></i> Your Cart</h1>
+      </div>
+      <div class="cart-layout" id="cartContent"></div>
+    </section>
+
+    <!-- =========== WISHLIST PAGE =========== -->
+    <section class="page hidden" id="page-wishlist">
+      <div class="page-header">
+        <h1><i class="fas fa-heart"></i> Your Wishlist</h1>
+      </div>
+      <div class="products-grid" id="wishlistGrid"></div>
+    </section>
+
+    <!-- =========== AUTH PAGE =========== -->
+    <section class="page hidden" id="page-auth">
+      <div class="auth-container" id="authContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>ClickCam</h4>
+        <p>Your trusted destination for premium camera gear, powered by AI.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#" data-page="products">All Products</a>
+        <a href="#" data-page="recommender">AI Matchmaker</a>
+        <a href="#">New Arrivals</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fas fa-envelope"></i> support@clickcam.in</p>
+        <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fas fa-location-dot"></i> Mumbai, India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ClickCam. Crafted with <i class="fas fa-heart" style="color: #ef4444;"></i> for photography lovers.</p>
+    </div>
+  </footer>
+
+  <!-- ============== TOAST CONTAINER ============== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ============== SCRIPTS ============== -->
+  <script src="products-data.js"></script>
+  <script src="storage.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
